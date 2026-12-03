@@ -24,7 +24,10 @@ export default defineConfig({
   /* Timeout per test (API calls don't need the 30s default) */
   timeout: 15000,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter:  [
+    ['html'],
+    ['junit', { outputFile: 'results.xml' }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in API requests, e.g. request.get('/neo/rest/v1/feed') */
