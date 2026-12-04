@@ -41,7 +41,11 @@ Each positive test validates the status code, the `content-type` header and the 
 ```
 .
 ├── .github/workflows/playwright.yml   # CI pipeline
-├── models/                            # TypeScript models for API responses
+├── Models/                        # Typed models for API responses
+    │   ├── Common/                    # Shared models (diameter, orbital data, errors...)
+    │   ├── NeoBrowse/
+    │   ├── NeoFeed/
+    │   └── NeoLookup/
 ├── scripts/summary.js                 # Builds the test summary table for GitHub Actions
 ├── tests/
 │   ├── NasaOpenApiPositiveTests.spec.ts
