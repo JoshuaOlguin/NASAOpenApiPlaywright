@@ -36,7 +36,7 @@ test.describe('Negative test cases of NeoWs (Near Earth Object Web Service)', ()
         expect((await response.json()).error.code).toBe('API_KEY_MISSING');
     });
 
-        test('Neo Feed returns 403 when api_key is invalid', async ({ request }) => {
+        test('Verify Neo Feed returns 403 when api_key is invalid', async ({ request }) => {
         const response = await request.get(neoFeedApiUrl, {
             params: { 
                 start_date: '2026-10-01', 
@@ -49,7 +49,7 @@ test.describe('Negative test cases of NeoWs (Near Earth Object Web Service)', ()
     });
 
     for (const { name, value } of invalidDates) {
-        test(`Neo Feed rejects an invalid start_date (${name})`, async ({ request }) => {
+        test(`Verify Neo Feed rejects an invalid start date (${name})`, async ({ request }) => {
             const response = await request.get(neoFeedApiUrl, {
                 params: { start_date: value, end_date: validRange.end_date, api_key: apiKey },
             });
