@@ -19,11 +19,8 @@ jobs:
     - name: Run Playwright tests
       run: npx playwright test
     - name: Publish test summary
-      uses: test-summary/action@v2
       if: ${{ !cancelled() }}
-      with:
-        paths: results.xml
-        show: all
+      run: node scripts/summary.js
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
