@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const apiKey = process.env.NASA_API_KEY;
 if (!apiKey) {
-    throw new Error('Falta la variable de entorno NASA_API_KEY');
+    throw new Error('Missing environment variable: NASA_API_KEY');
 }
 const neoFeedApiUrl = 'https://api.nasa.gov/neo/rest/v1/feed';
 const neoLookUpApiUrl = 'https://api.nasa.gov/neo/rest/v1/neo';
