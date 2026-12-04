@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-const apiKey = 'C7jh7pPCpfBBRzz9jQnkg6wFdD6HqprnL9JwrWqB';
+const apiKey = process.env.NASA_API_KEY;
+if (!apiKey) {
+    throw new Error('Falta la variable de entorno NASA_API_KEY');
+}
 const neoFeedApiUrl = 'https://api.nasa.gov/neo/rest/v1/feed';
 const neoLookUpApiUrl = 'https://api.nasa.gov/neo/rest/v1/neo';
 const neoBrowseApiUrl = 'https://api.nasa.gov/neo/rest/v1/neo/browse'
@@ -59,7 +62,7 @@ test.describe('Negative test cases of NeoWs (Near Earth Object Web Service)', ()
         });
     }
 
-    test('Verify Neo Look Up API endpoint returns http code 403 Forbiddenfor invalid API key', async ({ request }) => {
+    test('Verify Neo Look Up API endpoint returns http code 403 Forbidden for invalid API key', async ({ request }) => {
         const response = await request.get(neoLookUpApiUrl, {
         params: { 
             start_date: '2026-10-01', 

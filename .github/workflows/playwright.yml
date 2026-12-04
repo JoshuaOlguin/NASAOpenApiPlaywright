@@ -18,6 +18,8 @@ jobs:
       run: npm ci
     - name: Run Playwright tests
       run: npx playwright test
+      env:
+        NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
     - name: Publish test summary
       if: ${{ !cancelled() }}
       run: node scripts/summary.js

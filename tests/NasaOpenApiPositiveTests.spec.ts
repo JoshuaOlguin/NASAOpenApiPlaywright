@@ -3,18 +3,18 @@ import { NeoFeedResponseJson } from '../models/NeoFeed/NeoFeedResponseJson';
 import { NeoLookupResponseJson } from '../models/NeoLookup/NeoLookupResponseJson';
 import { NeoBrowseResponseJson } from '../models/NeoBrowse/NeoBrowseResponseJson';
 
-const apiKey = 'C7jh7pPCpfBBRzz9jQnkg6wFdD6HqprnL9JwrWqB';
+const apiKey = process.env.NASA_API_KEY;
+if (!apiKey) {
+    throw new Error('Falta la variable de entorno NASA_API_KEY');
+}
 const neoFeedApiUrl = 'https://api.nasa.gov/neo/rest/v1/feed';
 const neoLookUpApiUrl = 'https://api.nasa.gov/neo/rest/v1/neo';
 const neoBrowseApiUrl = 'https://api.nasa.gov/neo/rest/v1/neo/browse'
 const validRange = { start_date: '2026-10-01', end_date: '2026-10-07' };
 
 //NeoWs API - positive tests
-test.describe('Positive test cases of  NeoWs (Near Earth Object Web Service).', () => {
+test.describe('Positive test cases of NeoWs (Near Earth Object Web Service).', () => {
     test('Verify Neo Feed API endpoint returns list of near earth asteroids by date range.', async ({ request }) => {
-        const startDate = '2026-10-28';
-        const endDate = '2026-11-04';
-
         const response = await request.get(neoFeedApiUrl, {
             params: {
                     start_date: validRange.start_date,
@@ -41,7 +41,6 @@ test.describe('Positive test cases of  NeoWs (Near Earth Object Web Service).', 
     test('Verify Neo Lookup API endpoint fetches asteroid information by NASA JPL small body id.', async({ request }) => {
         const asteroidId = '3542519';
         const designationName = '2010 PK9';
-
         const response = await request.get(`${neoLookUpApiUrl}/${asteroidId}`, {
             params: {
                 api_key: apiKey,
@@ -62,8 +61,6 @@ test.describe('Positive test cases of  NeoWs (Near Earth Object Web Service).', 
     });
 
     test('Verify Neo Browse API endpoint returns a paginated list of all known near earth asteroids.', async({ request }) => {
-        const apiKey = 'C7jh7pPCpfBBRzz9jQnkg6wFdD6HqprnL9JwrWqB';
-
         const response = await request.get(`${neoBrowseApiUrl}`, {
             params: {
                 api_key: apiKey,
