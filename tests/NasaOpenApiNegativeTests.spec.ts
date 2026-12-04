@@ -59,7 +59,7 @@ test.describe('Negative test cases of NeoWs (Near Earth Object Web Service)', ()
         });
     }
 
-    test('Verify Neo Look Up API endpoint returns http code 403 Forbiddenfor invalid API key', async ({ request }) => {
+    test('Verify Neo Look Up API endpoint returns http code 403 Forbidden for invalid API key', async ({ request }) => {
         const response = await request.get(neoLookUpApiUrl, {
         params: { 
             start_date: '2026-10-01', 
